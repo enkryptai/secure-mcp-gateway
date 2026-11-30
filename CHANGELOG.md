@@ -2,6 +2,14 @@
 
 All notable changes to the Enkrypt Secure MCP Gateway project will be documented in this file.
 
+## [v2.2.9]
+
+### Changed
+
+- **CI runs on the self-hosted ARC runners.** The org IP allow list blocks GitHub-hosted runners, so every workflow and
+  CodeQL moved to `arc-runner-4core`. No code or image content changed; the version moves so the rebuilt image gets its
+  own Docker Hub tag instead of overwriting 2.2.8.
+
 ## [v2.2.8]
 
 ### Security
