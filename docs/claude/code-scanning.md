@@ -9,7 +9,8 @@ commented out, so it can be switched back on.
 - **Where it came from.** Nobody chose CodeQL for this repo specifically. On 2026-11-18 an org admin applied
   GitHub's **"GitHub recommended"** security configuration to every repo in the org. That configuration turns on
   CodeQL default setup. Only public repos got it, because CodeQL is free for them; it failed on every private repo.
-  Before that, this repo had no code scanning.
+  Before that, this repo had no code scanning in CI. It was onboarded to semgrep.dev on 2026-08-20 (findings fixed in
+  #49, v2.2.3), the same day as enkryptai-sdk and mcp-scanner, but its `semgrep.yml` never landed until 2.2.9.
 - **Why it broke.** Around 2026-11-27 the `enkryptai` org turned on an **IP allow list**:
   - On **GitHub-hosted runners**, CodeQL's analyze step calls the Actions API (`GET /repos/.../actions/runs/{id}`),
     which returns 403 "your IP address is not permitted". Every other workflow here works on hosted runners,
@@ -23,9 +24,8 @@ commented out, so it can be switched back on.
 
 ## Semgrep setup
 
-- The job needs the repo secret **`SEMGREP_APP_TOKEN`**: a Semgrep CI token from semgrep.dev (Settings → Tokens),
-  set with `gh secret set SEMGREP_APP_TOKEN -R enkryptai/secure-mcp-gateway`. Don't use semgrep.dev's
-  "Add Semgrep CI" flow for this repo: it commits its own `semgrep.yml` straight to `main`.
+- The job uses the repo secret **`SEMGREP_APP_TOKEN`**, set on 2026-08-20. To rotate it, create a CI token at
+  semgrep.dev (Settings → Tokens) and run `gh secret set SEMGREP_APP_TOKEN -R enkryptai/secure-mcp-gateway`.
 - Findings appear in the semgrep.dev dashboard, not in GitHub's Security tab.
 - Fork PRs don't run it, because GitHub gives them no secrets (see the job's `if:`).
 
