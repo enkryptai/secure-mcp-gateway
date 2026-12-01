@@ -2,7 +2,7 @@
 
 Since 2026-12-01 this repo's code is scanned by **Semgrep** (`.github/workflows/semgrep.yml`), the same scanner as
 `enkryptai-sdk` and `mcp-scanner`. **CodeQL** (`.github/workflows/codeql.yml`) stays in the repo with its triggers
-commented out, so it can be switched back on.
+switched off (it only runs by hand, `workflow_dispatch`), so it can be switched back on.
 
 ## Why CodeQL was switched off
 
@@ -38,5 +38,18 @@ Do this only once CodeQL can reach the GitHub API, in one of these ways:
 2. GitHub larger runners with static IPs, added to the org IP allow list.
 3. The org IP allow list is lifted.
 
-Then uncomment the `push`, `pull_request` and `schedule` triggers in `codeql.yml`. Leave GitHub's default setup
+Then put back the triggers in `codeql.yml` that it had until 2026-12-01:
+
+```yaml
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch: {}
+```
+
+ Leave GitHub's default setup
 off: two CodeQL configurations on one repo conflict. Semgrep can keep running alongside it, or be removed.
