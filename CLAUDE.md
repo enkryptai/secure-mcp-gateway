@@ -1,6 +1,6 @@
 # Secure MCP Gateway - Complete Project Analysis
 
-**Version**: 2.2.8
+**Version**: 2.2.9
 **Last Updated**: 2026-05-17
 **Project Type**: Python Security Middleware for Model Context Protocol (MCP)
 
@@ -1289,6 +1289,9 @@ Full runbook: **[docs/claude/k8s-deployment-runbook.md](docs/claude/k8s-deployme
   the `dev` / `main` tag by digest and Argo CD syncs the kustomize tree
   `secure-mcp-gateway/{base,dev,prod}` in the platform repo (`enkryptai-apiaas`).
   PyPI is separate: a `v*` tag runs [publish.yml](.github/workflows/publish.yml).
+
+- **Code scanning** is Semgrep ([semgrep.yml](.github/workflows/semgrep.yml)); CodeQL is kept with its triggers
+  off. Why, and how to switch back: [docs/claude/code-scanning.md](docs/claude/code-scanning.md).
 
 - **Dev**: `eks-dev`, `us-east-1`, namespace `dev`, exposed at
   `https://mcp.dev.enkryptai.com` via the `mcp-server` Ingress in the platform
