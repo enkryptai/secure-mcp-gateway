@@ -1,12 +1,14 @@
 name: CodeQL
 
 on:
-  push:
-    branches: [main, dev]
-  pull_request:
-    branches: [main, dev]
-  schedule:
-    - cron: '17 3 * * 1'
+  # Off since 2026-12-01, replaced by semgrep.yml; why, and how to switch back: docs/claude/code-scanning.md
+  # push:
+  #   branches: [main, dev]
+  # pull_request:
+  #   branches: [main, dev]
+  # schedule:
+  #   - cron: '17 3 * * 1'
+  workflow_dispatch: {}
 
 permissions:
   contents: read
@@ -14,7 +16,7 @@ permissions:
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
-    runs-on: arc-runner-4core
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       security-events: write

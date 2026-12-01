@@ -31,7 +31,7 @@ concurrency:
 
 jobs:
   setup:
-    runs-on: arc-runner-4core
+    runs-on: ubuntu-latest
     outputs:
       SHORT_SHA: ${{ steps.setup.outputs.SHORT_SHA }}
       EPOCH_TIMESTAMP: ${{ steps.setup.outputs.EPOCH_TIMESTAMP }}
@@ -62,7 +62,7 @@ jobs:
 
   build:
     needs: [setup]
-    runs-on: arc-runner-4core
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 

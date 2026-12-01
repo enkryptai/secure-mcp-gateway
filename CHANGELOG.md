@@ -6,9 +6,11 @@ All notable changes to the Enkrypt Secure MCP Gateway project will be documented
 
 ### Changed
 
-- **CI runs on the self-hosted ARC runners.** The org IP allow list blocks GitHub-hosted runners, so every workflow and
-  CodeQL moved to `arc-runner-4core`. No code or image content changed; the version moves so the rebuilt image gets its
-  own Docker Hub tag instead of overwriting 2.2.8.
+- **Code scanning moves from CodeQL to Semgrep** (`.github/workflows/semgrep.yml`), as in enkryptai-sdk and mcp-scanner.
+  The org IP allow list makes CodeQL fail on GitHub-hosted runners, and the self-hosted ARC runners don't take public
+  repositories. `codeql.yml` stays with its triggers off; see `docs/claude/code-scanning.md` to switch it back. Every
+  workflow stays on GitHub-hosted runners. No code or image content changed; the version moves so the rebuilt image gets
+  its own Docker Hub tag instead of overwriting 2.2.8.
 
 ## [v2.2.8]
 
