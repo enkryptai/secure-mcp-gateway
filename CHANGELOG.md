@@ -6,9 +6,9 @@ All notable changes to the Enkrypt Secure MCP Gateway project will be documented
 
 ### Changed
 
-- **CI runs on the self-hosted ARC runners.** The org IP allow list blocks GitHub-hosted runners, so every workflow and
-  CodeQL moved to `arc-runner-4core`. No code or image content changed; the version moves so the rebuilt image gets its
-  own Docker Hub tag instead of overwriting 2.2.8.
+- **CodeQL runs as a workflow** (`.github/workflows/codeql.yml`) instead of GitHub's default setup. Every workflow stays
+  on GitHub-hosted runners: this repo is public, and the self-hosted ARC runners don't take public repositories. No code
+  or image content changed; the version moves so the rebuilt image gets its own Docker Hub tag instead of overwriting 2.2.8.
 
 ## [v2.2.8]
 

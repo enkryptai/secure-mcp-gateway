@@ -14,7 +14,7 @@ permissions:
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
-    runs-on: arc-runner-4core
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       security-events: write
