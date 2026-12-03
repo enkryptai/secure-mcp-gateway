@@ -2,6 +2,16 @@
 
 All notable changes to the Enkrypt Secure MCP Gateway project will be documented in this file.
 
+## [v2.2.10]
+
+### Security
+
+- **Docker image: Python 3.12 and jq security updates.** The image now requires Ubuntu's `python3.12`
+  3.12.3-1ubuntu0.18 (CVE-2026-115557 and CVE-2026-19445, critical; CVE-2026-11940, CVE-2026-11972,
+  CVE-2026-19553, CVE-2026-7210 and CVE-2026-82049) and `jq` 1.7.1-3ubuntu0.24.04.3 (CVE-2026-49839), and the
+  build fails if either is older, so a stale package mirror or cached layer cannot bring them back. `jq` stays:
+  the image ships it as a tool for MCP servers, and Ubuntu's `yq` depends on it. No code changed.
+
 ## [v2.2.9]
 
 ### Changed

@@ -1,7 +1,7 @@
 # Secure MCP Gateway - Complete Project Analysis
 
-**Version**: 2.2.9
-**Last Updated**: 2026-05-17
+**Version**: 2.2.10
+**Last Updated**: 2026-12-03
 **Project Type**: Python Security Middleware for Model Context Protocol (MCP)
 
 ---
