@@ -143,9 +143,15 @@ ENV VIRTUAL_ENV=/app/.venv \
 # newer ones in /usr/local. python3-pip-whl is deliberately left installed -
 # python3.12-venv depends on it, and force-removing it leaves apt unable to
 # install anything at all.
-# libbrotli floor is USN-8956-1 (CVE-2026-111497), so a stale mirror fails the build.
+# Floors for libbrotli (CVE-2026-111497), python3.12 and jq make a stale mirror fail the build.
 RUN apt-get update && apt-get upgrade -y \
-    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libbrotli1)" ge 1.1.0-2ubuntu0.1
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libbrotli1)" ge 1.1.0-2ubuntu0.1 \
+    && for pkg in python3.12 python3.12-minimal libpython3.12t64 libpython3.12-stdlib libpython3.12-minimal; do \
+         dpkg --compare-versions "$(dpkg-query -W -f='${Version}' $pkg)" ge 3.12.3-1ubuntu0.18 \
+         || { echo "$pkg is older than 3.12.3-1ubuntu0.18"; exit 1; }; done \
+    && for pkg in jq libjq1; do \
+         dpkg --compare-versions "$(dpkg-query -W -f='${Version}' $pkg)" ge 1.7.1-3ubuntu0.24.04.3 \
+         || { echo "$pkg is older than 1.7.1-3ubuntu0.24.04.3"; exit 1; }; done
 
 # Replace the pip wheel that python3-pip-whl stages for `python3 -m venv` to
 # bootstrap from. Ubuntu 24.04 stages pip 24.0, which carries vendored copies of
